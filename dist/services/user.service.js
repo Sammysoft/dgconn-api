@@ -26,15 +26,13 @@ const authRegisterAccountService = async (data, res) => {
                 role: data.role || 'employee',
             });
             await newUser.save();
-            const profile = await (0, exports.createProfileService)({ account: newUser._id, avatarUrl: "" }, res);
-            console.log(profile);
             await (0, mail_service_1.verifyEmailService)(process.env.MAIL_USER, newUser.email, newUser.fullname, newUser.otpCode, (err) => {
                 if (err)
                     console.log('Mail not sent: ', err);
                 if (!err)
                     console.log('Mail sent successfully');
             });
-            return newUser?.email;
+            return newUser?._id;
         }
     }
     catch (error) {
@@ -141,8 +139,8 @@ const getUserProfileService = async (userId) => {
         }
         return {
             profile: {
+                ...profileDetails,
                 account: profileDetails.account,
-                avatarUrl: profileDetails.avatarUrl,
             },
         };
     }

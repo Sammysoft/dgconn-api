@@ -80,7 +80,7 @@ const authLoginAccountController = async (req, res) => {
         email: id?.email,
         isAdmin: id?.isAdmin,
     });
-    return (0, index_1.successMessage)(200, "Logged in", { token, fullname: user.fullname, email: user.email })(res);
+    return (0, index_1.successMessage)(200, "Logged in", { token, fullname: user.fullname, email: user.email, role: user.role })(res);
 };
 exports.authLoginAccountController = authLoginAccountController;
 // VERIFY EMAIL CONTROLLERS

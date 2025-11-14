@@ -8,8 +8,7 @@ const user_service_2 = require("../services/user.service");
 const createProfileRequiredController = (req, res, next) => {
     const data = {
         avatarUrl: req.body.avatarUrl,
-        phonenumber: req.body.phonenumber,
-        account: req.user
+        account: req.body.account
     };
     if (!(0, isRequired_1.isRequired)(data, res))
         return;
@@ -18,9 +17,8 @@ const createProfileRequiredController = (req, res, next) => {
 exports.createProfileRequiredController = createProfileRequiredController;
 const createProfileController = async (req, res) => {
     const data = {
-        avatarUrl: req.body.avatarUrl,
-        phonenumber: req.body.phonenumber,
-        account: req.user
+        ...req.body,
+        account: req.body.account
     };
     const response = await (0, user_service_1.createProfileService)(data, res);
     if (!response) {
