@@ -1,8 +1,6 @@
 import { Schema, model, Document } from 'mongoose';
 
-// -------------------
-// Base Interface
-// -------------------
+
 export interface IProfile extends Document {
     account: Schema.Types.ObjectId;
     avatarUrl: string;
@@ -11,39 +9,36 @@ export interface IProfile extends Document {
     updatedAt: Date;
 }
 
-// -------------------
-// Employee Profile Fields
-// -------------------
+
 const EmployeeProfileSchema = new Schema({
     about: { type: String },
     twitter: { type: String },
     linkedin: { type: String },
     skills: { type: String },
     rate: { type: String },
+    widget: [{ type: String, enum: ["gmail", "gpt", "zoom", "microsoft", "marketplace", "chat"] }],
+    earnings: { type: Number, default: 0 },
+    hires: { type: Number, default: 0 },
+    reviews: [{ type: Schema.Types.ObjectId, ref: 'ReviewModel' }]
 });
 
-// -------------------
-// Employer Profile Fields
-// -------------------
+
 const EmployerProfileSchema = new Schema({
     companyname: { type: String },
     companylink: { type: String },
     companydescription: { type: String },
     companylocation: { type: String },
-    phonenumber: { type: String }
+    phonenumber: { type: String },
+    reviews: [{ type: Schema.Types.ObjectId, ref: 'ReviewModel' }]
 });
 
-// -------------------
-// Buyer Profile Fields
-// -------------------
+
 const BuyerProfileSchema = new Schema({
     preferences: [{ type: String }],
     purchaseHistory: [{ type: String }],
 });
 
-// -------------------
-// Seller Profile Fields
-// -------------------
+
 const SellerProfileSchema = new Schema({
     storeName: { type: String },
     storeUrl: { type: String },
@@ -51,9 +46,6 @@ const SellerProfileSchema = new Schema({
     productsListed: { type: Number, default: 0 },
 });
 
-// -------------------
-// Base Profile Schema
-// -------------------
 const profileSchema = new Schema<IProfile>(
     {
         account: { type: Schema.Types.ObjectId, ref: 'AccountModel', required: true },
@@ -70,14 +62,10 @@ const profileSchema = new Schema<IProfile>(
     }
 );
 
-// -------------------
-// Base Model
-// -------------------
+
 export const ProfileModel = model<IProfile>('Profile', profileSchema);
 
-// -------------------
-// Discriminators for Each Role
-// -------------------
+
 export const EmployeeProfileModel = ProfileModel.discriminator('employee', EmployeeProfileSchema);
 export const EmployerProfileModel = ProfileModel.discriminator('employer', EmployerProfileSchema);
 export const BuyerProfileModel = ProfileModel.discriminator('buyer', BuyerProfileSchema);

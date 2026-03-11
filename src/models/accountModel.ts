@@ -13,6 +13,7 @@ export interface IAccount extends Document {
     lastOtpGenerated?: Date;
     updatedAt: Date;
     role?: string;
+    payment?: Schema.Types.ObjectId;
     updateOtpIfExpired: () => Promise<boolean>;
 }
 
@@ -38,6 +39,9 @@ const accountModelSchema = new Schema<IAccount>({
     phonenumber: {
         type: Number,
         trim: true,
+    },
+    payment: {
+        type: Schema.Types.ObjectId, ref: "PaymentModel"
     },
     password: {
         type: String,

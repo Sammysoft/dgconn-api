@@ -5,6 +5,7 @@ import { ProfileModel } from "../models/profileModel";
 import bcrypt from 'bcrypt';
 import { verifyEmailService } from "./mail.service";
 import dotenv from 'dotenv';
+import { JobModel } from "../models/jobModel";
 
 dotenv.config();
 
@@ -180,10 +181,20 @@ export const getUserProfileService = async (userId: string): Promise<any | false
       return { profile: null };
     }
 
+    const postedJobs = await JobModel.find({ account: userId }).countDocuments();
+    const completedJobs = await JobModel.find({ account: userId, status: "completed" }).countDocuments();
+    const pendingJobs = await JobModel.find({
+      account: userId, status: 'pending'
+    }).countDocuments();
+
+
     return {
       profile: {
         ...profileDetails,
         account: profileDetails.account,
+        postedJobs,
+        completedJobs,
+        pendingJobs
       },
     };
   } catch (error) {
