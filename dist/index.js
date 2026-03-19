@@ -12,6 +12,8 @@ const morgan_1 = __importDefault(require("morgan"));
 const dbConfig_1 = __importDefault(require("./utils/dbConfig"));
 const auth_routes_1 = __importDefault(require("./routes/auth.routes"));
 const user_routes_1 = __importDefault(require("./routes/user.routes"));
+const employer_routes_1 = __importDefault(require("./routes/employer.routes"));
+const employee_routes_1 = __importDefault(require("./routes/employee.routes"));
 const app = (0, express_1.default)();
 const port = process.env.PORT || 1000;
 const corsOptions = {
@@ -53,6 +55,8 @@ app.use((0, morgan_1.default)("combined", {
 }));
 app.use('/api/v1/auth', auth_routes_1.default);
 app.use('/api/v1/user', user_routes_1.default);
+app.use('/api/v1/employer', employer_routes_1.default);
+app.use('/api/v1/employee', employee_routes_1.default);
 app.listen(port, () => {
     (0, dbConfig_1.default)().catch((error) => {
         logger.error(`Database connection failed: ${error.message}`);

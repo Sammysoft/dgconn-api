@@ -10,6 +10,7 @@ const profileModel_1 = require("../models/profileModel");
 const bcrypt_1 = __importDefault(require("bcrypt"));
 const mail_service_1 = require("./mail.service");
 const dotenv_1 = __importDefault(require("dotenv"));
+const jobModel_1 = require("../models/jobModel");
 dotenv_1.default.config();
 const authRegisterAccountService = async (data, res) => {
     try {
@@ -137,10 +138,18 @@ const getUserProfileService = async (userId) => {
         if (!profileDetails) {
             return { profile: null };
         }
+        const postedJobs = await jobModel_1.JobModel.find({ account: userId }).countDocuments();
+        const completedJobs = await jobModel_1.JobModel.find({ account: userId, status: "completed" }).countDocuments();
+        const pendingJobs = await jobModel_1.JobModel.find({
+            account: userId, status: 'pending'
+        }).countDocuments();
         return {
             profile: {
                 ...profileDetails,
                 account: profileDetails.account,
+                postedJobs,
+                completedJobs,
+                pendingJobs
             },
         };
     }

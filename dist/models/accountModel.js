@@ -57,6 +57,9 @@ const accountModelSchema = new mongoose_1.Schema({
         type: Number,
         trim: true,
     },
+    payment: {
+        type: mongoose_1.Schema.Types.ObjectId, ref: "PaymentModel"
+    },
     password: {
         type: String,
         required: true,

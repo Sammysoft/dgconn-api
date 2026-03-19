@@ -40,6 +40,7 @@ export const authRegisterAccountService = async (data: AuthRegisterData, res: Re
         password: hashedPassword,
         role: data.role || 'employee',
       });
+      
 
       await newUser.save();
 
