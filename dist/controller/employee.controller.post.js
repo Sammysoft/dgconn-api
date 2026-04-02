@@ -1,6 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.AddWidgetController = void 0;
+exports.LoadDashboardFeedController = exports.AddWidgetController = void 0;
 const employee_service_1 = require("../services/employee.service");
 const helpers_1 = require("../helpers");
 const AddWidgetController = async (req, res) => {
@@ -11,3 +11,11 @@ const AddWidgetController = async (req, res) => {
         return (0, helpers_1.errorMessage)(400, "Failed to add widget", null)(res);
 };
 exports.AddWidgetController = AddWidgetController;
+const LoadDashboardFeedController = async (req, res) => {
+    const dashboardFeed = await (0, employee_service_1.loadDashboardFeedService)(req);
+    if (dashboardFeed)
+        return (0, helpers_1.successMessage)(200, "Dashboard Analytics", dashboardFeed)(res);
+    if (!dashboardFeed)
+        return (0, helpers_1.errorMessage)(400, "Could not load analytics", null)(res);
+};
+exports.LoadDashboardFeedController = LoadDashboardFeedController;

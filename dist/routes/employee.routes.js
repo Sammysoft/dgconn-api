@@ -8,4 +8,5 @@ const user_middleware_service_1 = require("../services/user.middleware.service")
 const employee_controller_post_1 = require("../controller/employee.controller.post");
 const router = express_1.default.Router();
 router.post("/profile/widget", user_middleware_service_1.userMiddleware, employee_controller_post_1.AddWidgetController);
+router.get('/dashboard/load', user_middleware_service_1.userMiddleware, employee_controller_post_1.LoadDashboardFeedController);
 exports.default = router;
