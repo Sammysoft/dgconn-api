@@ -1,5 +1,5 @@
 import { Request, Response } from "express"
-import { addWidgetService } from "../services/employee.service"
+import { addWidgetService, loadDashboardFeedService } from "../services/employee.service"
 import { errorMessage, successMessage } from "../helpers";
 
 export const AddWidgetController = async (req: Request, res: Response) => {
@@ -10,3 +10,9 @@ export const AddWidgetController = async (req: Request, res: Response) => {
 
 }
 
+
+export const LoadDashboardFeedController = async (req: Request, res: Response) => {
+    const dashboardFeed = await loadDashboardFeedService(req);
+    if (dashboardFeed) return successMessage(200, "Dashboard Analytics", dashboardFeed)(res);
+    if (!dashboardFeed) return errorMessage(400, "Could not load analytics", null)(res)
+}
