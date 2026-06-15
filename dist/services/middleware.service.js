@@ -10,10 +10,10 @@ const isError = (e) => {
         typeof e.message === "string");
 };
 const authMiddlewareService = async (header, res) => {
-    if (!header || header === "") {
+    header = header?.replace("Bearer ", "");
+    if (!header || header === "" || header === null) {
         return (0, helpers_1.errorMessage)(400, "No token provided")(res);
     }
-    header = header.replace("Bearer ", "");
     const jwtVerifier = await (0, auth_service_1.jwtVerifyService)(header);
     if (isError(jwtVerifier)) {
         throw jwtVerifier;

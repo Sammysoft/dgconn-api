@@ -21,11 +21,12 @@ export const authMiddlewareService = async (
   header: string | undefined,
   res: any
 ): Promise<any> => {
-  if (!header || header === "") {
+  header = header?.replace("Bearer ", "");
+
+  if (!header || header === "" || header === null) {
     return errorMessage(400, "No token provided")(res);
   }
 
-  header = header.replace("Bearer ", "");
 
   const jwtVerifier = await jwtVerifyService(header);
 

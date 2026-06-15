@@ -30,6 +30,7 @@ const SellerProfileSchema = new mongoose_1.Schema({
     storeUrl: { type: String },
     rating: { type: Number, default: 0 },
     productsListed: { type: Number, default: 0 },
+    products: [{ type: mongoose_1.Schema.Types.ObjectId, ref: 'ProductModel' }]
 });
 const profileSchema = new mongoose_1.Schema({
     account: { type: mongoose_1.Schema.Types.ObjectId, ref: 'AccountModel', required: true },

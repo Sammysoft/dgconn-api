@@ -44,6 +44,7 @@ const SellerProfileSchema = new Schema({
     storeUrl: { type: String },
     rating: { type: Number, default: 0 },
     productsListed: { type: Number, default: 0 },
+    products: [{ type: Schema.Types.ObjectId, ref: 'ProductModel' }]
 });
 
 const profileSchema = new Schema<IProfile>(

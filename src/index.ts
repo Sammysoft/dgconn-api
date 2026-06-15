@@ -10,6 +10,7 @@ import AuthRouter from './routes/auth.routes';
 import UserRoutes from './routes/user.routes';
 import EmployerRouter from "./routes/employer.routes";
 import EmployeeRouter from './routes/employee.routes';
+import MarketPlaceRouter from "./routes/marketplace.routes";
 
 const app = express();
 const port = process.env.PORT || 1000;
@@ -61,7 +62,8 @@ app.use(morgan("combined", {
 app.use('/api/v1/auth', AuthRouter);
 app.use('/api/v1/user', UserRoutes);
 app.use('/api/v1/employer', EmployerRouter);
-app.use('/api/v1/employee', EmployeeRouter)
+app.use('/api/v1/employee', EmployeeRouter);
+app.use('/api/v1/marketplace', MarketPlaceRouter);
 
 
 app.listen(port, () => {
